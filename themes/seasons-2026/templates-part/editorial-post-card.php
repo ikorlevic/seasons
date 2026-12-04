@@ -6,11 +6,12 @@
  */
 $card_meta = isset($args['meta']) ? $args['meta'] : get_the_date();
 $card_readmore = isset($args['readmore']) ? $args['readmore'] : __('Read the story', 'seasons');
+$card_image = seasons_editorial_card_image(get_the_ID());
 ?>
 <article <?php post_class('seasons-home-card'); ?>>
     <a class="seasons-home-card-link" href="<?php the_permalink(); ?>">
-        <?php if (has_post_thumbnail()) : ?>
-            <div class="seasons-home-card-image"><?php the_post_thumbnail('medium_large', array('loading' => 'lazy')); ?></div>
+        <?php if ($card_image) : ?>
+            <div class="seasons-home-card-image"><?php echo $card_image; ?></div>
         <?php endif; ?>
         <div class="seasons-home-card-content">
             <span class="seasons-home-card-meta"><?php echo esc_html($card_meta); ?></span>

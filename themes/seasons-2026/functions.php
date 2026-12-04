@@ -7,6 +7,7 @@
  */
 
 require_once get_template_directory() . '/inc/season-taxonomy.php';
+require_once get_template_directory() . '/inc/editorial-card-image.php';
 
 /**
  * Map holiday visual themes to the four editorial content seasons.
